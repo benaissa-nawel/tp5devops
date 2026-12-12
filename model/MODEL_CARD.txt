@@ -1,0 +1,6 @@
+Modèle : RandomForestClassifier avec StandardScaler (Pipeline scikit-learn).
+Usage : classification pédagogique de flux réseau en BENIGN / INTRUSION.
+Données : données synthétiques générées pour le TP (pas de trafic réel, pas de dataset public).
+Variables : duration, src_bytes, dst_bytes, count, srv_count, failed_logins.
+Limites : ce modèle n'est pas validé scientifiquement, ne détecte pas toutes les attaques et ne doit jamais être utilisé comme dispositif de sécurité en production.
+Le modèle est fourni déjà entraîné : aucune phase d'entraînement n'est requise pendant le TP.

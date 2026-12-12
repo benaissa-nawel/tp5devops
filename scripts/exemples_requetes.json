@@ -1,0 +1,29 @@
+[
+  {
+    "description": "Flux de type utilisateur normal",
+    "duration": 2.1,
+    "src_bytes": 1200,
+    "dst_bytes": 900,
+    "count": 7,
+    "srv_count": 5,
+    "failed_logins": 0
+  },
+  {
+    "description": "Flux de type scan réseau",
+    "duration": 0.05,
+    "src_bytes": 20,
+    "dst_bytes": 10,
+    "count": 65,
+    "srv_count": 52,
+    "failed_logins": 0
+  },
+  {
+    "description": "Flux avec échecs d'authentification",
+    "duration": 0.2,
+    "src_bytes": 100,
+    "dst_bytes": 20,
+    "count": 15,
+    "srv_count": 12,
+    "failed_logins": 9
+  }
+]

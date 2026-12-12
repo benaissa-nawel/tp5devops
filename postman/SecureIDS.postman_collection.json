@@ -1,0 +1,101 @@
+{
+  "info": {
+    "_postman_id": "a8d1e4c2-6f30-4a1e-9b77-idssecure0001",
+    "name": "SecureIDS - API de détection d'intrusions",
+    "description": "Tests des endpoints SecureIDS. Modifier base_url pour passer du serveur local au Space Hugging Face.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:7860",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Vérifier l'état du service",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Le modèle est chargé', function () {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.model_loaded).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Prédire un flux réseau",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"duration\": 0.1,\n  \"src_bytes\": 50,\n  \"dst_bytes\": 10,\n  \"count\": 70,\n  \"srv_count\": 60,\n  \"failed_logins\": 0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/predict"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('La réponse contient une classe et un score', function () {",
+              "  const body = pm.response.json();",
+              "  pm.expect(['BENIGN', 'INTRUSION']).to.include(body.prediction);",
+              "  pm.expect(body.confidence).to.be.a('number');",
+              "  pm.expect(body.confidence).to.be.within(0, 1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Consulter les métriques",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/metrics"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Les métriques IDS sont présentes', function () {",
+              "  pm.expect(pm.response.text()).to.include('ids_requests_total');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

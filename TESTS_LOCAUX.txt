@@ -1,0 +1,14 @@
+Résultat des tests locaux
+=========================
+
+Commande exécutée :
+    python -m pytest -q
+
+Résultat :
+    5 passed
+
+Les cinq tests de l'API ont réussi dans l'environnement de vérification
+utilisé pour préparer cette archive. Les étudiants doivent relancer
+les tests sur leur propre ordinateur avec :
+
+    pytest -v
